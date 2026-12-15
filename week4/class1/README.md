@@ -1,6 +1,8 @@
-# Python: Functions
+# Python: Functions, Parameters aur Return
 
-> **Note:** Is lecture mein hum **Functions** ko bunyad se seekhenge. Har step pehle wale step par bana hai, is liye tarteeb se parhein.
+Dec 15, 2026 · @Shahbaz Ahmed
+
+> **Note:** Is lecture mein hum **Functions** ko bunyad se seekhenge: function kya hai, kyun use karte hain, **parameter**, **argument** aur **return** kya hote hain. Har topic real-life example, chhote sawal (jaise area nikalna) aur dry run ke sath hai. Har step pichle step par bana hai, is liye tarteeb se parhein.
 
 ## Lecture Roadmap
 
@@ -10,19 +12,19 @@
 | 2 | Define aur Call | Function banana aur chalana |
 | 3 | Parameters aur Arguments | Function ko data dena |
 | 4 | `return` | Function se jawab wapas lena |
-| 5 | Arguments ki qismein | Positional, keyword, default, `*args`, `**kwargs` |
-| 6 | Scope | Local aur Global variable |
-| 7 | Collections ke sath Functions | List, Tuple, Set aur Dictionary dena |
-| 8 | Mazeed Concepts | Function se function, docstring, `pass`, type hints |
-| 9 | Lambda, `map`, `filter`, `sorted` | Function ko value ki tarah istemal karna |
-| 10 | Recursion | Function ka khud ko call karna |
-| 11 | Solved Problems | Concepts ko istemal karna |
-| 12 | Mistakes aur Revision | Aam ghaltiyon se bachna |
-| 13 | Practice Questions | Khud mashq karna |
+| 5 | Chhote Sawal | Area, perimeter, interest, temperature, even/odd |
+| 6 | Default aur Keyword Arguments | Arguments dene ke aur tareeqe, multiple return |
+| 7 | Scope | Local aur Global variable |
+| 8 | Collections ke sath Functions | List, dictionary aur `*args` |
+| 9 | Solved Problems | Concepts ko istemal karna |
+| 10 | Mistakes aur Revision | Aam ghaltiyon se bachna |
+| 11 | Practice Questions | Khud practice karna |
 
 ## Step 1: Function kya hai?
 
 ### Pehle masla dekhein
+
+Farz karein hamein program mein ek welcome message dikhana hai:
 
 ```python
 print("----------")
@@ -30,31 +32,56 @@ print("Welcome")
 print("----------")
 ```
 
-Agar yeh message program mein 10 jagah chahiye to yehi 3 lines **10 baar** likhni parengi. Aur koi lafz badalna ho to 10 jagah badalna hoga.
+Agar yehi message program mein **10 jagah** chahiye to ye 3 lines **10 baar** likhni parengi. Aur agar message badalna ho to **10 jagah** tabdeeli karni hogi. Is se code lamba, ghalti ka khatra zyada aur maintenance mushkil ho jati hai.
 
-### Function ka hal
+### Hal: Function
 
-**Function** code ka ek **naam wala block** hai jo **ek khaas kaam** karta hai. Use ek baar banate hain aur jitni baar chahein **call** karte hain.
+**Function** code ka ek **naam wala block** hai jo **ek khaas kaam** karta hai. Hum use **ek baar** banate hain aur jitni baar chahein **call** karte hain.
 
-> **Real life:** **Juicer machine.** Machine ek baar banti hai. Jab bhi juice chahiye, phal daalte hain, button dabate hain aur juice mil jata hai.
+```python
+def show_welcome():
+    print("----------")
+    print("Welcome")
+    print("----------")
+
+show_welcome()
+show_welcome()
+```
+
+**Output:**
+
+```
+----------
+Welcome
+----------
+----------
+Welcome
+----------
+```
+
+> **Real-life example:** **Juicer machine.** Machine ek baar banti hai. Jab bhi juice chahiye, phal daalte hain (input), button dabate hain (call) aur juice milta hai (output). Har baar machine dobara nahi banani parti.
+
+*Diagram: Function: input leta hai, kaam karta hai, output deta hai (function machine · input, function, output)*
+
+Juicer ki tarah function bhi input leta hai, kaam karta hai aur output deta hai.
 
 ### Function kyun use karte hain?
 
 | Fayda | Matlab |
 | --- | --- |
 | **Reusability** | Ek baar likhein, baar baar istemal karein |
-| **Organized code** | Bara program chhote hisson mein |
-| **Easy maintenance** | Tabdeeli sirf ek jagah |
-| **Easy testing** | Har hissa alag check ho sakta hai |
+| **Organized code** | Bara program chhote hisson mein taqseem ho jata hai |
+| **Easy maintenance** | Tabdeeli sirf ek jagah karni parti hai |
+| **Easy testing** | Har function alag check kiya ja sakta hai |
 
 ### Functions ki do qismein
 
 | Qism | Matlab | Misaal |
 | --- | --- | --- |
 | **Built-in** | Python mein pehle se tayyar | `print()`, `len()`, `sum()` |
-| **User-defined** | Jo hum khud banate hain | `greet()` |
+| **User-defined** | Jo hum khud banate hain | `show_welcome()` |
 
-## Step 2: Define aur Call
+## Step 2: Function Define aur Call karna
 
 ### Syntax
 
@@ -67,18 +94,18 @@ def function_name():
 | --- | --- |
 | `def` | Function banane ka keyword |
 | `function_name` | Function ka naam |
-| `()` | Parameters yahan likhte hain |
+| `()` | Parameters yahan likhte hain (abhi khali) |
 | `:` | Body shuru hone ki nishani |
-| Indentation | Body ko 4 spaces andar likhte hain |
+| Indentation | Body 4 spaces ke sath likhte hain |
 
-### Step A: Function banayein (define)
+### Step A: Function define karein
 
 ```python
 def greet():
     print("Assalam o Alaikum")
 ```
 
-Sirf yeh likhne se **kuch print nahi hota**.
+Sirf yeh likhne se **kuch print nahi hota**. Function sirf **bana** hai, chala nahi.
 
 ### Step B: Function call karein
 
@@ -89,14 +116,14 @@ greet()
 
 **Output:**
 
-```text
+```
 Assalam o Alaikum
 Assalam o Alaikum
 ```
 
-**Function call** ka matlab hai: Python ko kehna ke "ab is function ki body chalao". Call ke liye naam ke baad **`()`** zaroori hai.
+**Function call** ka matlab hai Python ko kehna: "ab is function ki body chalao". Call ke liye naam ke baad **`()`** zaroori hai.
 
-&#91;embedded content: Function call ka safar\]
+### Program ka flow
 
 ```python
 print("Start")
@@ -106,21 +133,33 @@ print("End")
 
 **Output:**
 
-```text
+```
 Start
 Assalam o Alaikum
 End
 ```
+
+**Dry Run:**
+
+| Step | Kya hota hai |
+| --- | --- |
+| 1 | `print("Start")` chalta hai: Start |
+| 2 | `greet()` call hui, Python function ki body mein jata hai |
+| 3 | Body ki line chali: Assalam o Alaikum |
+| 4 | Body khatam, Python wapas call wali jagah aata hai |
+| 5 | `print("End")` chalta hai: End |
 
 ### Naam rakhne ke rules
 
 | Sahi | Ghalat | Wajah |
 | --- | --- | --- |
 | `show_total` | `show total` | Space nahi chalta |
-| `add2` | `2add` | Number se shuru nahi |
+| `add2` | `2add` | Naam number se shuru nahi ho sakta |
 | `print_name` | `def` | Keyword naam nahi ban sakta |
 
-Naam aisa rakhein jo **kaam bataye**, aur chhote letters ke sath `_` lagayein.
+Naam aisa rakhein jo **kaam bataye**, chhote letters mein aur lafzon ke darmiyan `_` ke sath.
+
+> **Scenario:** Ek school ke har report card ke upar school ka naam aur logo ki line print karni hai. Kya aap ek function banayenge ya 100 baar print likhenge? Kyun?
 
 ## Step 3: Parameters aur Arguments
 
@@ -128,10 +167,12 @@ Naam aisa rakhein jo **kaam bataye**, aur chhote letters ke sath `_` lagayein.
 
 `greet()` har baar **ek hi** message dikhata hai. Agar har student ka **alag naam** chahiye to function ko bahar se **data** dena hoga.
 
+> **Real-life example:** **Chai banane wali machine.** Machine mein ek khali **khana** hai jahan cheeni ki miqdar likhni hoti hai (parameter). Har customer apni pasand ki miqdar (argument) deta hai: kisi ko 1 chamach, kisi ko 3.
+
 | Lafz | Kahan likhte hain? | Matlab |
 | --- | --- | --- |
-| **Parameter** | `def` wali line mein | Khali dabba jis ka naam hum rakhte hain |
-| **Argument** | Function call mein | Asal value jo dabbe mein jati hai |
+| **Parameter** | `def` wali line mein | Khali jagah (variable) jis ka naam hum rakhte hain |
+| **Argument** | Function call mein | Asal value jo parameter ko di jati hai |
 
 ### Ek Parameter
 
@@ -145,10 +186,19 @@ greet_student("Sana")
 
 **Output:**
 
-```text
+```
 Hello Ayesha
 Hello Sana
 ```
+
+| Hissa | Matlab |
+| --- | --- |
+| `name` | **Parameter** (def ki line mein) |
+| `"Ayesha"`, `"Sana"` | **Arguments** (call mein) |
+
+*Diagram: Call ka argument, def ke parameter mein jata hai (argument to parameter)*
+
+Call mein likhi value **argument** hai, aur `def` mein likha naam **parameter**.
 
 **Dry Run:**
 
@@ -159,6 +209,8 @@ Hello Sana
 
 ### Do Parameters
 
+Parameters comma `,` se alag karte hain. Arguments **usi tarteeb** mein jate hain.
+
 ```python
 def introduce(name, age):
     print(name, "ki umar", age, "hai")
@@ -166,23 +218,33 @@ def introduce(name, age):
 introduce("Ayesha", 20)
 ```
 
-**Output:** `Ayesha ki umar 20 hai`
+**Output:**
 
-&#91;embedded content: Arguments se parameters tak\]
+```
+Ayesha ki umar 20 hai
+```
 
 ### Tadaad barabar honi chahiye
+
+Jitne parameters, utne hi arguments dene parte hain.
 
 ```python
 introduce("Ayesha")
 ```
 
-**Output:** `TypeError`, kyun ke `age` ke liye argument nahi diya gaya.
+**Output:**
 
-## Step 4: `return`
+```
+TypeError: introduce() missing 1 required positional argument: 'age'
+```
 
-**`return`** function ka jawab **call karne wali jagah par wapas** bhejta hai. Is jawab ko variable mein rakh kar aage istemal kar sakte hain.
+> **Scenario:** Ek restaurant ke order slip par customer ka naam aur table number print karna hai. Function ke kitne parameters honge aur unke naam kya rakhenge?
 
-> **Real life:** **ATM machine.** Screen par balance **dikhana** `print` jaisa hai. Haath mein **paise dena** `return` jaisa hai, kyun ke paise aap aage istemal kar sakti hain.
+## Step 4: `return`: Function se jawab wapas lena
+
+**`return`** function ka jawab **call karne wali jagah par wapas** bhejta hai. Is jawab ko variable mein rakh kar aage istemal kiya ja sakta hai.
+
+> **Real-life example:** **ATM machine.** Screen par balance **dikhana** `print` jaisa hai. Haath mein **paise dena** `return` jaisa hai, kyun ke paise aap aage istemal kar sakte hain.
 
 ### Pehle `print` wala function
 
@@ -196,10 +258,16 @@ print(result)
 
 **Output:**
 
-```text
+```
 8
 None
 ```
+
+Function ne 8 sirf **screen par dikhaya**, wapas nahi bheja. Isliye `result` mein `None` (kuch nahi) aaya.
+
+*Diagram: print sirf dikhata hai, return value wapas deta hai (print vs return)*
+
+Upar wali row mein `result` khali raha, neeche wali row mein 8 mila jo aage istemal ho sakta hai.
 
 ### Ab `return` wala function
 
@@ -214,19 +282,17 @@ print(result * 2)
 
 **Output:**
 
-```text
+```
 8
 16
 ```
-
-&#91;embedded content: print aur return ka farq\]
 
 **Dry Run:**
 
 | Step | Kya hua? |
 | --- | --- |
 | `add(5, 3)` | `a = 5`, `b = 3` |
-| `return a + b` | `8` wapas gaya |
+| `return a + b` | `8` wapas call wali jagah gaya |
 | `result = ...` | `result = 8` |
 | `result * 2` | `16` |
 
@@ -240,7 +306,11 @@ def check():
 print(check())
 ```
 
-**Output:** `Done`
+**Output:**
+
+```
+Done
+```
 
 ### `if` ke sath `return`
 
@@ -256,76 +326,228 @@ print(get_result(30))
 
 **Output:**
 
-```text
+```
 Pass
 Fail
 ```
 
-### Ek se zyada values return karna
-
-```python
-def calculate(a, b):
-    return a + b, a - b
-
-total, difference = calculate(10, 4)
-
-print(total)
-print(difference)
-```
-
-**Output:**
-
-```text
-14
-6
-```
-
-Python dono values ko **ek tuple** bana kar bhejta hai, aur hum use **unpack** karte hain.
-
 |  | `print` | `return` |
 | --- | --- | --- |
 | Kaam | Screen par dikhana | Value wapas bhejna |
-| Value aage istemal? | Nahi | Haan |
-| Function khatam? | Nahi | Haan |
+| Value aage istemal ho sakti hai? | Nahi | Haan |
+| Function khatam hota hai? | Nahi | Haan |
 
-## Step 5: Arguments ki Qismein
+> **Scenario:** Ek shop ke bill ka total nikal kar aap ko discount bhi lagana hai. Total nikalne wala function `print` kare ya `return`? Kyun?
 
-### 1. Positional Arguments
+## Step 5: Chhote Sawal (Parameters aur `return` ke sath)
 
-Value **position (tarteeb)** ke hisaab se parameter mein jati hai.
+Ab tak jo seekha, usay chhote real-life sawalon par lagate hain. Har sawal mein pehle **formula**, phir **function** aur phir **output** hai.
+
+### Sawal 1: Rectangle ka Area
+
+> **Real-life:** Kamre ke farsh par tiles lagwani hain, is liye kamre ka area chahiye.
+
+**Formula:** Area = length × width
 
 ```python
-def info(name, city):
-    print(name, "-", city)
+def rectangle_area(length, width):
+    return length * width
 
-info("Ali", "Karachi")
-info("Karachi", "Ali")
+print(rectangle_area(12, 10))
 ```
 
 **Output:**
 
-```text
-Ali - Karachi
-Karachi - Ali
+```
+120
 ```
 
-Tarteeb badalne se **matlab badal gaya**.
+**Dry Run:**
 
-### 2. Keyword Arguments
+| Call | `length` | `width` | Return |
+| --- | --- | --- | --- |
+| `rectangle_area(12, 10)` | 12 | 10 | `12 * 10 = 120` |
 
-Call karte waqt **parameter ka naam** likhte hain. Phir tarteeb ki pabandi nahi rehti.
+### Sawal 2: Square ka Area (ek parameter)
 
 ```python
-info(city="Karachi", name="Ali")
+def square_area(side):
+    return side * side
+
+print(square_area(5))
 ```
 
-**Output:** `Ali - Karachi`
+**Output:**
 
-**Rule:** Dono sath hon to **positional pehle**, keyword baad mein. `info(name="Ali", "Karachi")` **`SyntaxError`** hai.
+```
+25
+```
 
-### 3. Default Arguments
+### Sawal 3: Circle ka Area
 
-Parameter ko pehle se value de dete hain. Argument na diya jaye to **default** istemal hoti hai.
+> **Real-life:** Gol table ka upar wala hissa dhakne ke liye kapre ka size.
+
+**Formula:** Area = 3.14 × radius × radius
+
+```python
+def circle_area(radius):
+    return 3.14 * radius * radius
+
+print(circle_area(7))
+```
+
+**Output:**
+
+```
+153.86
+```
+
+### Sawal 4: Triangle ka Area
+
+**Formula:** Area = 0.5 × base × height
+
+```python
+def triangle_area(base, height):
+    return 0.5 * base * height
+
+print(triangle_area(10, 6))
+```
+
+**Output:**
+
+```
+30.0
+```
+
+### Sawal 5: Rectangle ka Perimeter
+
+> **Real-life:** Plot ki fencing lagwani hai, to poori boundary ki lambai chahiye.
+
+**Formula:** Perimeter = 2 × (length + width)
+
+```python
+def rectangle_perimeter(length, width):
+    return 2 * (length + width)
+
+print(rectangle_perimeter(12, 10))
+```
+
+**Output:**
+
+```
+44
+```
+
+### Sawal 6: Simple Interest
+
+> **Real-life:** Bank mein 10000 rupay 2 saal ke liye 5 percent rate par jama kiye. Munafa kitna hoga?
+
+**Formula:** Interest = (principal × rate × time) / 100
+
+```python
+def simple_interest(principal, rate, time):
+    return principal * rate * time / 100
+
+print(simple_interest(10000, 5, 2))
+```
+
+**Output:**
+
+```
+1000.0
+```
+
+### Sawal 7: Temperature: Celsius se Fahrenheit
+
+**Formula:** F = C × 9 / 5 + 32
+
+```python
+def celsius_to_fahrenheit(c):
+    return c * 9 / 5 + 32
+
+print(celsius_to_fahrenheit(100))
+print(celsius_to_fahrenheit(37))
+```
+
+**Output:**
+
+```
+212.0
+98.6
+```
+
+### Sawal 8: Even ya Odd
+
+```python
+def check_number(num):
+    if num % 2 == 0:
+        return "Even"
+    return "Odd"
+
+print(check_number(8))
+print(check_number(7))
+```
+
+**Output:**
+
+```
+Even
+Odd
+```
+
+**Dry Run:**
+
+| `num` | `num % 2` | Return |
+| --- | --- | --- |
+| 8 | 0 | Even |
+| 7 | 1 | Odd |
+
+### Sawal 9: Do numbers mein se bara
+
+```python
+def bigger(a, b):
+    if a > b:
+        return a
+    return b
+
+print(bigger(10, 25))
+```
+
+**Output:**
+
+```
+25
+```
+
+| Sawal | Parameters | Return |
+| --- | --- | --- |
+| Rectangle area | `length`, `width` | Area |
+| Circle area | `radius` | Area |
+| Simple interest | `principal`, `rate`, `time` | Interest |
+| Even / Odd | `num` | `"Even"` ya `"Odd"` |
+
+## Step 6: Default aur Keyword Arguments, Multiple Return
+
+### Default Arguments
+
+Parameter ko pehle se value de dete hain. Argument na diya jaye to **default** value istemal hoti hai.
+
+> **Real-life:** Delivery ka aam charge 200 rupay hai, lekin kisi khaas offer par 0 bhi ho sakta hai.
+
+```python
+def total_bill(amount, delivery=200):
+    return amount + delivery
+
+print(total_bill(1000))
+print(total_bill(1000, 0))
+```
+
+**Output:**
+
+```
+1200
+1000
+```
 
 ```python
 def greet_user(name, message="Welcome"):
@@ -337,125 +559,69 @@ greet_user("Sara", "Good morning")
 
 **Output:**
 
-```text
+```
 Welcome Sara
 Good morning Sara
 ```
 
-**Rule:** `def` mein bina default wale parameters **pehle** likhein.
+**Rule:** `def` mein bina default wale parameters **pehle** likhein, default wale baad mein.
 
-### 4. `*args`: kitne bhi positional arguments
+### Positional aur Keyword Arguments
 
-Jab pata na ho ke **kitne** arguments aayenge. Python unhein **tuple** mein jama karta hai.
+**Positional:** value **tarteeb (position)** ke hisaab se jati hai. **Keyword:** call mein **parameter ka naam** likhte hain, phir tarteeb ki pabandi nahi rehti.
 
 ```python
-def total(*numbers):
-    print(numbers)
-    return sum(numbers)
+def info(name, city):
+    print(name, "-", city)
 
-print(total(10, 20))
-print(total(1, 2, 3, 4))
+info("Ali", "Karachi")
+info("Karachi", "Ali")
+info(city="Karachi", name="Ali")
 ```
 
 **Output:**
 
-```text
-(10, 20)
-30
-(1, 2, 3, 4)
-10
+```
+Ali - Karachi
+Karachi - Ali
+Ali - Karachi
 ```
 
-### 5. `**kwargs`: kitne bhi keyword arguments
+Dusri call mein tarteeb badalne se **matlab badal gaya**, jabke keyword wali call mein nahi badla.
 
-Python unhein **dictionary** mein jama karta hai.
-
-```python
-def show_profile(**details):
-    for key, value in details.items():
-        print(key, ":", value)
-
-show_profile(name="Hira", age=21)
-```
-
-**Output:**
-
-```text
-name : Hira
-age : 21
-```
-
-**Yaad rakhein:** asal cheez `*` aur `**` hain. `args` aur `kwargs` sirf riwayati naam hain.
-
-### Sab ek sath (tarteeb)
-
-```python
-def order(customer, *items, payment="Cash", **extra):
-    print(customer)
-    print(items)
-    print(payment)
-    print(extra)
-
-order("Ali", "Burger", "Fries", payment="Card", note="Spicy")
-```
-
-**Output:**
-
-```text
-Ali
-('Burger', 'Fries')
-Card
-{'note': 'Spicy'}
-```
-
-### Sirf keyword se dena (`*`)
-
-`*` ke baad wale parameters **sirf naam ke sath** diye ja sakte hain.
-
-```python
-def transfer(amount, *, to):
-    print(amount, "bheje:", to)
-
-transfer(500, to="Sana")
-```
-
-**Output:** `500 bheje: Sana`
-
-### List ya Dictionary ko khol kar dena
-
-```python
-def add_three(a, b, c):
-    return a + b + c
-
-values = [1, 2, 3]
-data = {"a": 4, "b": 5, "c": 6}
-
-print(add_three(*values))
-print(add_three(**data))
-```
-
-**Output:**
-
-```text
-6
-15
-```
-
-| Qism | Syntax | Andar kya milta hai? |
+| Qism | Syntax | Faida |
 | --- | --- | --- |
-| Positional | `f(1, 2)` | Tarteeb se values |
-| Keyword | `f(b=2, a=1)` | Naam se values |
-| Default | `def f(a, b=5)` | Na dein to `5` |
-| `*args` | `def f(*args)` | Tuple |
-| `**kwargs` | `def f(**kwargs)` | Dictionary |
+| Positional | `info("Ali", "Karachi")` | Chhota aur seedha |
+| Keyword | `info(city="Karachi", name="Ali")` | Parameters zyada hon to code saaf parha jata hai |
+| Default | `def f(a, b=5)` | Argument na dein to `5` |
 
-## Step 6: Scope (Local aur Global)
+### Ek se zyada values return karna
+
+```python
+def calculate(a, b):
+    return a + b, a - b
+
+total, difference = calculate(10, 4)
+print(total, difference)
+print(calculate(10, 4))
+```
+
+**Output:**
+
+```
+14 6
+(14, 6)
+```
+
+Python dono values ko **ek tuple** bana kar bhejta hai, aur hum use **unpack** karke alag alag variables mein rakh lete hain.
+
+> **Scenario:** Ek shop ke bill mein item ki price aur quantity di jati hai. GST aam taur par 17 percent hai lekin kabhi kam bhi ho sakta hai. Function mein kaun sa parameter default hoga?
+
+## Step 7: Scope (Local aur Global)
 
 **Scope** batata hai ke variable program ke **kis hisse mein** istemal ho sakta hai.
 
-> **Real life:** School ki **ghanti** poore school mein sunai deti hai (global). Class ke board par likhi baat sirf **usi class** mein nazar aati hai (local).
-
-&#91;embedded content: Local aur Global scope\]
+> **Real-life example:** School ki **ghanti** poore school mein sunai deti hai (global). Class ke board par likhi baat sirf **usi class** mein nazar aati hai (local).
 
 ```python
 school = "City School"      # global
@@ -470,12 +636,31 @@ show()
 
 **Output:**
 
-```text
+```
 Ayesha
 City School
 ```
 
-Function ke bahar `print(student)` likhein to **`NameError`** aayega.
+| Variable | Kahan banaya | Kahan istemal ho sakta hai |
+| --- | --- | --- |
+| `school` | Function ke bahar | Poore program mein |
+| `student` | Function ke ander | Sirf usi function mein |
+
+*Diagram: Function andar ka bahar dekh sakta hai, bahar andar ka nahi (global aur local scope)*
+
+Local variable sirf apne function ke andar nazar aata hai.
+
+Function ke bahar `print(student)` likhein to error aata hai:
+
+```python
+print(student)
+```
+
+**Output:**
+
+```
+NameError: name 'student' is not defined
+```
 
 ### Ek jaise naam
 
@@ -492,30 +677,14 @@ print("Bahar:", score)
 
 **Output:**
 
-```text
+```
 Andar: 50
 Bahar: 10
 ```
 
-Andar wala `score` **alag local variable** hai.
+Function wala `score` **alag local variable** hai, is liye bahar wala `score` nahi badla.
 
-### `global` keyword
-
-```python
-counter = 0
-
-def increase():
-    global counter
-    counter = counter + 1
-
-increase()
-increase()
-print(counter)
-```
-
-**Output:** `2`
-
-**Professional mashwara:** `global` kam se kam use karein. Behtar tareeqa hai: **parameter se value lein aur `return` karein**.
+> **Professional mashwara:** Function ke andar bahar wala variable badalne ke bajaye **parameter se value lein aur `return` karein**:
 
 ```python
 def increase_value(number):
@@ -526,48 +695,49 @@ counter = increase_value(counter)
 print(counter)
 ```
 
-**Output:** `1`
+**Output:**
 
-## Step 7: Collections ke sath Functions
+```
+1
+```
 
-List, Tuple, Set aur Dictionary bhi **argument** ke taur par di ja sakti hain.
+> **Scenario:** Ek function ke andar aap ne `discount = 100` banaya. Kya function ke bahar `print(discount)` chalega? Kyun?
+
+## Step 8: Collections ke sath Functions
+
+List aur dictionary bhi function ko **argument** ke taur par di ja sakti hain.
 
 ### List aur `for` loop
-
-`data` parameter hai aur `marks` argument.
 
 ```python
 def print_all(data):
     for item in data:
         print(item)
 
-marks = [82, 45, 91]
-print_all(marks)
+print_all([82, 45, 91])
 ```
 
 **Output:**
 
-```text
+```
 82
 45
 91
 ```
 
-### Tuple aur Set
+### List ka Average
 
 ```python
-def count_items(data):
-    return len(data)
+def average(marks):
+    return sum(marks) / len(marks)
 
-print(count_items((1, 2, 3)))
-print(count_items({5, 5, 6}))
+print(average([70, 80, 90]))
 ```
 
 **Output:**
 
-```text
-3
-2
+```
+80.0
 ```
 
 ### Dictionary
@@ -576,11 +746,14 @@ print(count_items({5, 5, 6}))
 def show_student(student):
     print(student["name"], student["marks"])
 
-record = {"name": "Sana", "marks": 77}
-show_student(record)
+show_student({"name": "Sana", "marks": 77})
 ```
 
-**Output:** `Sana 77`
+**Output:**
+
+```
+Sana 77
+```
 
 ### Zaroori: List function ke andar badal sakti hai
 
@@ -593,461 +766,195 @@ add_item(my_cart)
 print(my_cart)
 ```
 
-**Output:** `['Milk', 'Eggs']`
+**Output:**
 
-Function ko **wahi list** milti hai, is liye asal list badal gayi. Asal ko bachana ho to **copy** bhejein: `add_item(my_cart.copy())`.
-
-## Step 8: Mazeed Zaroori Concepts
-
-### Function ke andar doosra function call karna
-
-```python
-def square(number):
-    return number * number
-
-def sum_of_squares(a, b):
-    return square(a) + square(b)
-
-print(sum_of_squares(3, 4))
+```
+['Milk', 'Eggs']
 ```
 
-**Output:** `25`
+Function ko **wahi list** milti hai, is liye asal list badal gayi. Asal ko bachana ho to copy bhejein: `add_item(my_cart.copy())`.
 
-| Step | Call | Jawab |
-| --- | --- | --- |
-| 1 | `square(3)` | 9 |
-| 2 | `square(4)` | 16 |
-| 3 | `9 + 16` | 25 |
+### `*args`: kitne bhi arguments
 
-### Docstring
-
-Function ki pehli line mein `""" """` ke andar likhi **wazahat**.
+Jab pata na ho ke **kitne** arguments aayenge, to `*numbers` likhte hain. Python unhein **tuple** mein jama karta hai.
 
 ```python
-def area(length, width):
-    """Rectangle ka area return karta hai."""
-    return length * width
+def total(*numbers):
+    print(numbers)
+    return sum(numbers)
 
-print(area.__doc__)
-```
-
-**Output:** `Rectangle ka area return karta hai.`
-
-### `pass`
-
-Jab function ki body **baad mein** likhni ho:
-
-```python
-def coming_soon():
-    pass
-
-print(coming_soon())
-```
-
-**Output:** `None`
-
-### Type Hints
-
-Yeh batate hain ke **kis qism** ka data expected hai. Python inhein **zabardasti check nahi karta**.
-
-```python
-def multiply(a: int, b: int) -> int:
-    return a * b
-
-print(multiply(4, 5))
-```
-
-**Output:** `20`
-
-### Function bhi ek value hai
-
-```python
-def shout(text):
-    return text.upper()
-
-def apply(action, word):
-    return action(word)
-
-print(apply(shout, "python"))
-```
-
-**Output:** `PYTHON`
-
-Yahan `shout` **bina `()`** ke diya gaya hai. `apply` use andar call karta hai. Aise function ko **callback** kehte hain.
-
-## Step 9: Lambda, `map`, `filter`, `sorted`
-
-### Lambda kya hai?
-
-**Lambda** ek chhota, **bina naam** wala function hai jo **ek line** (ek expression) mein likha jata hai.
-
-```python
-lambda parameters: expression
-```
-
-Pehle aam function:
-
-```python
-def double(x):
-    return x * 2
-
-print(double(5))
-```
-
-**Output:** `10`
-
-Ab wahi kaam lambda se:
-
-```python
-print((lambda x: x * 2)(5))
-```
-
-**Output:** `10`
-
-Lambda mein `return` **nahi likhte**. Expression ka jawab khud wapas aata hai.
-
-### `map()`: har item ko badalna
-
-**Do cheezein deni hain:** function, phir collection.
-
-```python
-prices = [100, 200, 300]
-
-doubled = list(map(lambda p: p * 2, prices))
-print(doubled)
-```
-
-**Output:** `[200, 400, 600]`
-
-| `p` | Jawab |
-| --- | --- |
-| 100 | 200 |
-| 200 | 400 |
-| 300 | 600 |
-
-### `filter()`: condition wale items
-
-```python
-marks = [82, 45, 91, 38]
-
-passed = list(filter(lambda m: m >= 50, marks))
-print(passed)
-```
-
-**Output:** `[82, 91]`
-
-| `m` | `m >= 50` | Shamil? |
-| --- | --- | --- |
-| 82 | True | Haan |
-| 45 | False | Nahi |
-| 91 | True | Haan |
-| 38 | False | Nahi |
-
-`map` aur `filter` seedha list nahi dete, is liye `list()` lagaya.
-
-### `sorted()` aur `key`
-
-`key` batata hai ke **kis cheez ki bunyad** par tarteeb deni hai.
-
-```python
-students = [("Ali", 70), ("Sara", 95), ("Hira", 60)]
-
-result = sorted(students, key=lambda s: s[1], reverse=True)
-print(result)
-```
-
-**Output:** `[('Sara', 95), ('Ali', 70), ('Hira', 60)]`
-
-|  | `def` | `lambda` |
-| --- | --- | --- |
-| Naam | Hota hai | Aam taur par nahi |
-| Lines | Kai | Sirf ek expression |
-| Kab use karein? | Bara ya baar baar wala kaam | Chhota, ek baar ka kaam |
-
-## Step 10: Recursion
-
-**Recursion** ka matlab hai function ka **khud ko call karna**.
-
-> **Real life:** **Dabbe ke andar dabba.** Aap dabba kholti hain, andar ek aur dabba milta hai. Yeh tab tak chalta hai jab tak aisa dabba na aaye jis ke andar koi dabba nahi.
-
-### Do zaroori hisse
-
-| Hissa | Matlab |
-| --- | --- |
-| **Base case** | Woh condition jahan function ruk jata hai |
-| **Recursive case** | Function khud ko **chhoti value** ke sath call karta hai |
-
-### Simple Example: Countdown
-
-```python
-def countdown(n):
-    if n == 0:
-        print("Go!")
-        return
-    print(n)
-    countdown(n - 1)
-
-countdown(3)
+print(total(10, 20))
+print(total(1, 2, 3, 4))
 ```
 
 **Output:**
 
-```text
-3
-2
-1
-Go!
+```
+(10, 20)
+30
+(1, 2, 3, 4)
+10
 ```
 
-| Call | `n == 0` ? | Action |
-| --- | --- | --- |
-| `countdown(3)` | False | 3 print, phir `countdown(2)` |
-| `countdown(2)` | False | 2 print, phir `countdown(1)` |
-| `countdown(1)` | False | 1 print, phir `countdown(0)` |
-| `countdown(0)` | True | Go! aur `return` |
+> **Scenario:** Ek teacher ko class ke kisi bhi tadaad ke students ke marks ka total nikalna hai. Kaun sa tareeqa (list parameter ya `*args`) behtar hoga?
 
-### Factorial
+## Step 9: Solved Problems (Aasan Sawal)
 
-```python
-def factorial(n):
-    if n <= 1:
-        return 1
-    return n * factorial(n - 1)
+Har problem mein 3 cheezein dekhein: **parameters kya hain**, **function kya return karta hai**, aur **output kya aaya**.
 
-print(factorial(4))
-```
+### Problem 1: Do numbers ka Sum
 
-**Output:** `24`
-
-&#91;embedded content: factorial(4) ki recursion\]
-
-**Zaroori:** Base case na ho to calls rukte nahi aur **`RecursionError`** aata hai.
-
-## Step 11: Solved Problems
-
-### Problem 1: Even ya Odd
+> **Real-life:** Do dukanon ke bill ka total.
 
 ```python
-def check_number(num):
-    if num % 2 == 0:
-        return "Even"
-    return "Odd"
+def add(a, b):
+    return a + b
 
-print(check_number(8))
-print(check_number(7))
+print(add(10, 20))
 ```
 
 **Dry Run:**
 
-| `num` | `num % 2` | Return |
-| --- | --- | --- |
-| 8 | 0 | Even |
-| 7 | 1 | Odd |
+| `a` | `b` | `a + b` | Return |
+| --- | --- | --- | --- |
+| 10 | 20 | 30 | 30 |
 
 **Output:**
 
-```text
-Even
-Odd
+```
+30
 ```
 
-### Problem 2: Sab se bara number (`max` ke baghair)
+### Problem 2: Percentage nikalna
+
+> **Real-life:** 500 mein se 450 marks aaye. Percentage kitni hui?
+
+**Formula:** Percentage = (obtained ÷ total) × 100
 
 ```python
-def find_largest(numbers):
-    largest = numbers[0]
-    for num in numbers:
-        if num > largest:
-            largest = num
-    return largest
+def percentage(obtained, total):
+    return obtained / total * 100
 
-print(find_largest([12, 45, 7, 30]))
+print(percentage(450, 500))
 ```
-
-Yeh function **khali list** ke liye nahi hai, kyun ke `numbers[0]` error dega.
-
-**Dry Run:**
-
-| `num` | `num > largest` ? | `largest` |
-| --- | --- | --- |
-| Shuru |  | 12 |
-| 12 | False | 12 |
-| 45 | True | 45 |
-| 7 | False | 45 |
-| 30 | False | 45 |
-
-**Output:** `45`
-
-### Problem 3: Prime Number (count ka tareeqa)
-
-```python
-def is_prime(number):
-    count = 0
-    for i in range(1, number + 1):
-        if number % i == 0:
-            count = count + 1
-    return count == 2
-
-print(is_prime(7))
-print(is_prime(9))
-```
-
-**Dry Run (number = 7):**
-
-| `i` | `7 % i` | `count` |
-| --- | --- | --- |
-| 1 | 0 | 1 |
-| 2 | 1 | 1 |
-| 3 | 1 | 1 |
-| 4 | 3 | 1 |
-| 5 | 2 | 1 |
-| 6 | 1 | 1 |
-| 7 | 0 | 2 |
-
-**Dry Run (number = 9):**
-
-| `i` | `9 % i` | `count` |
-| --- | --- | --- |
-| 1 | 0 | 1 |
-| 2 | 1 | 1 |
-| 3 | 0 | 2 |
-| 4 | 1 | 2 |
-| 5 | 4 | 2 |
-| 6 | 3 | 2 |
-| 7 | 2 | 2 |
-| 8 | 1 | 2 |
-| 9 | 0 | 3 |
 
 **Output:**
 
-```text
-True
-False
+```
+90.0
 ```
 
-### Problem 4: Palindrome
+### Problem 3: Discount ke baad Price
+
+> **Real-life:** 2000 rupay ki cheez par 10 percent discount hai. Ab qeemat kya hogi?
+
+**Formula:** Final price = price − (price × discount ÷ 100)
 
 ```python
-def is_palindrome(word):
-    reversed_word = ""
-    for ch in word:
-        reversed_word = ch + reversed_word
-    return word == reversed_word
+def final_price(price, discount):
+    return price - price * discount / 100
 
-print(is_palindrome("madam"))
-print(is_palindrome("python"))
-```
-
-**Dry Run (`madam`):**
-
-| `ch` | `reversed_word` |
-| --- | --- |
-| m | m |
-| a | am |
-| d | dam |
-| a | adam |
-| m | madam |
-
-**Output:**
-
-```text
-True
-False
-```
-
-### Problem 5: Bill with Discount
-
-**Sawal:** Total 1000 ya zyada ho to 10 percent discount dein.
-
-```python
-def get_total(cart):
-    total = 0
-    for price in cart.values():
-        total = total + price
-    return total
-
-def apply_discount(amount):
-    if amount >= 1000:
-        return amount - amount * 10 / 100
-    return amount
-
-cart = {"bag": 900, "book": 300}
-
-total = get_total(cart)
-final = apply_discount(total)
-
-print(total)
-print(final)
+print(final_price(2000, 10))
 ```
 
 **Dry Run:**
 
 | Step | Value |
 | --- | --- |
-| `get_total` mein `bag` ke baad | 900 |
-| `book` ke baad | 1200 |
-| `1200 >= 1000` | True |
-| `1200 - 120` | 1080.0 |
+| `price * discount / 100` | `2000 * 10 / 100 = 200.0` |
+| `price - 200.0` | `1800.0` |
 
 **Output:**
 
-```text
-1200
-1080.0
+```
+1800.0
 ```
 
-## Step 12: Common Mistakes aur Final Revision
+### Problem 4: Positive, Negative ya Zero
+
+```python
+def check_sign(n):
+    if n > 0:
+        return "Positive"
+    if n < 0:
+        return "Negative"
+    return "Zero"
+
+print(check_sign(5), check_sign(-3), check_sign(0))
+```
+
+**Output:**
+
+```
+Positive Negative Zero
+```
+
+### Problem 5: Pura Naam banana
+
+```python
+def full_name(first, last):
+    return first + " " + last
+
+print(full_name("Ayesha", "Khan"))
+```
+
+**Output:**
+
+```
+Ayesha Khan
+```
+
+### Problem 6: 3 numbers ka Average
+
+```python
+def average3(a, b, c):
+    return (a + b + c) / 3
+
+print(average3(60, 70, 80))
+```
+
+**Output:**
+
+```
+70.0
+```
+
+### Problem 7: Table print karna (ek chhota loop)
+
+```python
+def print_table(n):
+    for i in range(1, 6):
+        print(n, "x", i, "=", n * i)
+
+print_table(2)
+```
+
+**Output:**
+
+```
+2 x 1 = 2
+2 x 2 = 4
+2 x 3 = 6
+2 x 4 = 8
+2 x 5 = 10
+```
+
+Yahan function `return` nahi karta, sirf screen par dikhata hai, is liye `print` kaafi hai.
+
+## Step 10: Common Mistakes aur Final Revision
 
 ### Common Mistakes
 
 | Ghalat | Sahi | Wajah |
 | --- | --- | --- |
 | `def greet()` | `def greet():` | Colon zaroori hai |
-| `greet` likh kar chalne ki umeed | `greet()` | `()` ke baghair call nahi hota |
+| `greet` likh kar chalne ki umeed | `greet()` | `()` ke baghair function call nahi hota |
 | Define se pehle call | Pehle `def`, phir call | Tab tak function bana nahi hota |
 | `print` kar ke jawab aage istemal karna | `return` karein | Warna `None` milta hai |
 | `return` ke baad code likhna | `return` aakhir mein | Baad wali line nahi chalti |
-| `def f(a=1, b):` | `def f(b, a=1):` | Default wale baad mein |
-| `def f(items=[]):` | `def f(items=None):` | Default list calls ke darmiyan **share** hoti hai |
-| Recursion bina base case | Base case likhein | Warna `RecursionError` |
-
-### Mutable Default wali ghalti
-
-```python
-def add_bad(item, items=[]):
-    items.append(item)
-    return items
-
-print(add_bad("A"))
-print(add_bad("B"))
-```
-
-**Output:**
-
-```text
-['A']
-['A', 'B']
-```
-
-**Sahi tareeqa:**
-
-```python
-def add_good(item, items=None):
-    if items is None:
-        items = []
-    items.append(item)
-    return items
-
-print(add_good("A"))
-print(add_good("B"))
-```
-
-**Output:**
-
-```text
-['A']
-['B']
-```
+| `def f(a=1, b):` | `def f(b, a=1):` | Default wale parameters baad mein aate hain |
+| Arguments kam ya zyada dena | Parameters ke barabar dena | Warna `TypeError` aata hai |
+| Function ke andar bana variable bahar istemal karna | `return` se wapas lein | Local variable bahar nazar nahi aata |
 
 ### Final Revision
 
@@ -1055,69 +962,148 @@ print(add_good("B"))
 | --- | --- |
 | Function | Naam wala reusable code block |
 | Define / Call | `def name():` / `name()` |
-| Parameter / Argument | `def` mein naam / call mein value |
-| `return` | Value wapas aur function khatam |
-| `*args` / `**kwargs` | Tuple / Dictionary |
+| Parameter / Argument | `def` mein naam / call mein asal value |
+| `return` | Value wapas bhejta hai aur function khatam |
+| `print` vs `return` | Dikhana vs wapas dena |
+| Default argument | Argument na dein to default value |
 | Local / Global | Function ke andar / bahar |
-| Docstring | Function ki wazahat |
-| Lambda | Ek expression wala chhota function |
-| `map` / `filter` | Badalna / chunna |
-| Recursion | Khud ko call karna, base case zaroori |
+| `*args` | Kitne bhi arguments, tuple mein |
+| Multiple return | Tuple ki shakal mein, unpack karein |
 
-**Aage ke advanced topics:** closures, decorators aur generators. Yeh is lecture ki bunyad pakki hone ke baad alag lecture mein parhaye jayein.
+## Step 11: Practice Questions
 
-## Step 13: Practice Questions
+**Hidayat:** Har sawal mein function banayein aur use call karein. Pehle `def`, phir `return`, phir `print(...)` likhein.
 
-**Hidayat:** Har solution mein function banayein aur use call karein.
+### Question 1: Welcome Message
 
-**Question 1: Welcome Message**
+**Scenario:** Har naye student ko welcome message dena hai.
 
-- **Scenario:** Har naye student ko welcome message dena hai.
-- **Task:** `welcome(name)` banayein aur `"Noor"` ke sath call karein.
-- **Expected Output:** `Welcome Noor`
+**Given:** naam `"Noor"`
 
-**Question 2: Rectangle Area**
+**Task:** `welcome(name)` banayein jo `Welcome` aur naam print kare.
 
-- **Scenario:** Kamre ka area maloom karna hai.
-- **Given:** length `12`, width `10`
-- **Task:** Aisa function banayein jo area `return` kare.
-- **Expected Output:** `120`
+**Expected Output:**
 
-**Question 3: Delivery Charges**
+```
+Welcome Noor
+```
 
-- **Scenario:** Aam tor par delivery `200` hai, lekin kabhi alag ho sakti hai.
-- **Task:** `total_bill(amount, delivery=200)` banayein. `total_bill(1000)` aur `total_bill(1000, 0)` print karein.
-- **Expected Output:** `1200`, phir `1000`
+### Question 2: Double
 
-**Question 4: Average (`*args`)**
+**Scenario:** Ek dukan mein har cheez ki qeemat double karni hai.
 
-- **Scenario:** Kitne bhi marks ka average chahiye.
-- **Task:** `average(*marks)` banayein aur `average(70, 80, 90)` print karein.
-- **Expected Output:** `80.0`
+**Given:** `15`
 
-**Question 5: Pass List**
+**Task:** `double(n)` banayein jo `n` ka double `return` kare.
 
-- **Scenario:** Sirf pass marks (50 ya zyada) chahiye.
-- **Given:** `[35, 72, 49, 88]`
-- **Task:** Function mein loop aur `append` use karein aur nayi list return karein.
-- **Expected Output:** `[72, 88]`
+**Expected Output:**
 
-**Question 6: Min aur Max**
+```
+30
+```
 
-- **Scenario:** Ek hi function se sab se chhoti aur bari qeemat chahiye.
-- **Given:** `[450, 199, 320]`
-- **Task:** Dono values `return` karein aur unpack kar ke print karein.
-- **Expected Output:** `199`, phir `450`
+### Question 3: Rectangle ka Area
 
-**Question 7: Square List (`map` aur lambda)**
+**Given:** length `8`, width `5`
 
-- **Scenario:** Har number ka square chahiye.
-- **Given:** `[2, 3, 4]`
-- **Task:** `map` aur `lambda` use karein.
-- **Expected Output:** `[4, 9, 16]`
+**Task:** `rectangle_area(l, w)` banayein jo area `return` kare.
 
-**Question 8: Sum with Recursion**
+**Expected Output:**
 
-- **Scenario:** 1 se `n` tak ka sum chahiye.
-- **Task:** `total(n)` recursion se banayein aur `total(5)` print karein.
-- **Expected Output:** `15`
+```
+40
+```
+
+### Question 4: Triangle ka Area
+
+**Formula:** Area = 0.5 × base × height
+
+**Given:** base `8`, height `5`
+
+**Task:** `triangle_area(b, h)` banayein.
+
+**Expected Output:**
+
+```
+20.0
+```
+
+### Question 5: Square ka Perimeter
+
+**Scenario:** Square plot ke charon taraf fencing karni hai.
+
+**Formula:** Perimeter = 4 × side
+
+**Given:** side `6`
+
+**Task:** `square_perimeter(s)` banayein.
+
+**Expected Output:**
+
+```
+24
+```
+
+### Question 6: Circle ka Area
+
+**Formula:** Area = 3.14 × radius × radius
+
+**Given:** radius `10`
+
+**Task:** `circle_area(r)` banayein.
+
+**Expected Output:**
+
+```
+314.0
+```
+
+### Question 7: Even ya Odd
+
+**Task:** `is_even(n)` banayein jo `True` ya `False` `return` kare. `10` aur `7` par call karein.
+
+**Expected Output:**
+
+```
+True
+False
+```
+
+### Question 8: Chhota Number
+
+**Given:** `8` aur `3`
+
+**Task:** `smaller(a, b)` banayein jo chhota number `return` kare.
+
+**Expected Output:**
+
+```
+3
+```
+
+### Question 9: Temperature
+
+**Formula:** F = C × 9 / 5 + 32
+
+**Given:** `0` degree Celsius
+
+**Task:** `c_to_f(c)` banayein.
+
+**Expected Output:**
+
+```
+32.0
+```
+
+### Question 10: Delivery Charges (default value)
+
+**Scenario:** Delivery ka aam charge 100 rupay hai, lekin kabhi free bhi hoti hai.
+
+**Task:** `total_bill(amount, delivery=100)` banayein. `total_bill(500)` aur `total_bill(500, 0)` print karein.
+
+**Expected Output:**
+
+```
+600
+500
+```
